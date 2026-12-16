@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1250" viewBox="0 0 1080 1250" role="img" aria-labelledby="title description">
+  <title id="title">The data gateway verifies a login, checks grants and either denies the query or returns authorized rows.</title>
+  <desc id="description">any app → gateway — POST /auth/login {username, password}. gateway → any app — signed token (1 h). any app → gateway — POST /resources/compensation_db/query {sql}. gateway → gateway — verify token -&gt; user + groups. gateway → EnforcedResource — query(user, sql). EnforcedResource → PolicySet — matching(groups) -&gt; effective grants. If no policy matches. EnforcedResource → gateway — AccessDenied (audit: blocked). gateway → any app — 403. Otherwise · grant found. PolicySet → PolicySet — rewrite table refs (row filter, column list). EnforcedResource → SQLite — execute rewritten SQL. SQLite → EnforcedResource — rows. EnforcedResource → gateway — rows (audit: allowed or narrowed). gateway → any app — 200 {rows, narrowed, policies_applied}.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <rect x="1" y="1" width="1078" height="1248" rx="22" class="page"/>
+  <path class="edge dash" d="M121.6,79V1228" style="color:var(--border)"/>
+  <path class="edge dash" d="M330.8,79V1228" style="color:var(--border)"/>
+  <path class="edge dash" d="M540,79V1228" style="color:var(--border)"/>
+  <path class="edge dash" d="M749.2,79V1228" style="color:var(--border)"/>
+  <path class="edge dash" d="M958.4,79V1228" style="color:var(--border)"/>
+  <g class="ink"><rect class="node" x="25" y="22" width="193.2" height="57" rx="13"/><text x="121.6" y="56.5" class="main">any app</text></g>
+  <g class="ink"><rect class="node" x="234.2" y="22" width="193.2" height="57" rx="13"/><text x="330.8" y="56.5" class="main">gateway</text></g>
+  <g class="ink"><rect class="node" x="443.4" y="22" width="193.2" height="57" rx="13"/><text x="540" y="56.5" class="main">EnforcedResource</text></g>
+  <g class="ink"><rect class="node" x="652.6" y="22" width="193.2" height="57" rx="13"/><text x="749.2" y="56.5" class="main">PolicySet</text></g>
+  <g class="ink"><rect class="node" x="861.8" y="22" width="193.2" height="57" rx="13"/><text x="958.4" y="56.5" class="main">SQLite</text></g>
+  <g class="blue"><rect fill="var(--bg)" x="97.7" y="103" width="257" height="50" rx="8"/><text x="226.2" y="123.1" class="badge">POST /auth/login {username,</text><text x="226.2" y="144.1" class="badge">password}</text><path class="edge" d="M121.6,159H321.8"/><circle cx="121.6" cy="159" r="4.1" fill="currentColor"/><path class="arrow" d="M319.8,154v10l11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="143.7" y="186" width="165" height="29" rx="8"/><text x="226.2" y="206.1" class="badge">signed token (1 h)</text><path class="edge dash" d="M330.8,221H130.6"/><circle cx="330.8" cy="221" r="4.1" fill="currentColor"/><path class="arrow" d="M132.6,216v10l-11 -5Z"/></g>
+  <g class="blue"><rect fill="var(--bg)" x="70.2" y="248" width="312" height="71" rx="8"/><text x="226.2" y="268.1" class="badge">POST</text><text x="226.2" y="289.1" class="badge">/resources/compensation_db/query</text><text x="226.2" y="310.1" class="badge">{sql}</text><path class="edge" d="M121.6,325H321.8"/><circle cx="121.6" cy="325" r="4.1" fill="currentColor"/><path class="arrow" d="M319.8,320v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="var(--bg)" x="325.3" y="352" width="261" height="29" rx="8"/><text x="455.8" y="372.1" class="badge">verify token -&gt; user + groups</text><path class="edge" d="M330.8,387h70q9 0 9 9v5q0 9 -9 9H339.8"/><circle cx="330.8" cy="387" r="4.1" fill="currentColor"/><path class="arrow" d="M341.8,405v10l-11 -5Z"/></g>
+  <g class="blue"><rect fill="var(--bg)" x="362.4" y="437" width="146" height="29" rx="8"/><text x="435.4" y="457.1" class="badge">query(user, sql)</text><path class="edge" d="M330.8,472H531"/><circle cx="330.8" cy="472" r="4.1" fill="currentColor"/><path class="arrow" d="M529,467v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="var(--bg)" x="549.1" y="499" width="191" height="50" rx="8"/><text x="644.6" y="519.1" class="badge">matching(groups) -&gt;</text><text x="644.6" y="540.1" class="badge">effective grants</text><path class="edge" d="M540,555H740.2"/><circle cx="540" cy="555" r="4.1" fill="currentColor"/><path class="arrow" d="M738.2,550v10l11 -5Z"/></g>
+  <g class="violet"><rect class="node" x="37" y="582" width="1006" height="43" rx="12"/><text x="540" y="609.1" class="badge">If no policy matches</text></g>
+  <g class="green"><rect fill="var(--bg)" x="340.4" y="644" width="190" height="50" rx="8"/><text x="435.4" y="664.1" class="badge">AccessDenied (audit:</text><text x="435.4" y="685.1" class="badge">blocked)</text><path class="edge dash" d="M540,700H339.8"/><circle cx="540" cy="700" r="4.1" fill="currentColor"/><path class="arrow" d="M341.8,695v10l-11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="200.7" y="727" width="51" height="29" rx="8"/><text x="226.2" y="747.1" class="badge">403</text><path class="edge dash" d="M330.8,762H130.6"/><circle cx="330.8" cy="762" r="4.1" fill="currentColor"/><path class="arrow" d="M132.6,757v10l-11 -5Z"/></g>
+  <g class="violet"><rect class="node" x="37" y="789" width="1006" height="43" rx="12"/><text x="540" y="816.1" class="badge">Otherwise · grant found</text></g>
+  <g class="blue"><rect fill="var(--bg)" x="450.2" y="851" width="348" height="29" rx="8"/><text x="624.2" y="871.1" class="badge">rewrite table refs (row filter, column list)</text><path class="edge" d="M749.2,886h-70q-9 0 -9 9v5q0 9 9 9H740.2"/><circle cx="749.2" cy="886" r="4.1" fill="currentColor"/><path class="arrow" d="M738.2,904v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="var(--bg)" x="649.2" y="936" width="200" height="29" rx="8"/><text x="749.2" y="956.1" class="badge">execute rewritten SQL</text><path class="edge" d="M540,971H949.4"/><circle cx="540" cy="971" r="4.1" fill="currentColor"/><path class="arrow" d="M947.4,966v10l11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="719.7" y="998" width="59" height="29" rx="8"/><text x="749.2" y="1018.1" class="badge">rows</text><path class="edge dash" d="M958.4,1033H549"/><circle cx="958.4" cy="1033" r="4.1" fill="currentColor"/><path class="arrow" d="M551,1028v10l-11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="331.9" y="1060" width="207" height="50" rx="8"/><text x="435.4" y="1080.1" class="badge">rows (audit: allowed or</text><text x="435.4" y="1101.1" class="badge">narrowed)</text><path class="edge dash" d="M540,1116H339.8"/><circle cx="540" cy="1116" r="4.1" fill="currentColor"/><path class="arrow" d="M341.8,1111v10l-11 -5Z"/></g>
+  <g class="green"><rect fill="var(--bg)" x="130.2" y="1143" width="192" height="50" rx="8"/><text x="226.2" y="1163.1" class="badge">200 {rows, narrowed,</text><text x="226.2" y="1184.1" class="badge">policies_applied}</text><path class="edge dash" d="M330.8,1199H130.6"/><circle cx="330.8" cy="1199" r="4.1" fill="currentColor"/><path class="arrow" d="M132.6,1194v10l-11 -5Z"/></g>
+</svg>
