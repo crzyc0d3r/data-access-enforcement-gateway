@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="888" height="1423" viewBox="0 0 888 1423" role="img" aria-labelledby="title description">
+  <title id="title">Data Access Enforcement Gateway · Architecture and data flow</title>
+  <desc id="description">comp_table_cli terminal table + search → gateway.py HTTP front door (same SELECT, bearer token). comp_table_web HTML page + live search → gateway.py HTTP front door (same SELECT, bearer token). comp_table_export CSV / JSON file → gateway.py HTTP front door (same SELECT, bearer token). gateway.py HTTP front door → identity.py token -&gt; user -&gt; groups. gateway.py HTTP front door → resource.py EnforcedResource.query(). resource.py EnforcedResource.query() → policies.py merge grants, rewrite SQL. resource.py EnforcedResource.query() → audit.py allowed / narrowed / blocked. policies.py merge grants, rewrite SQL → SQLite employees (15 rows). policies.json HR: full · Eng Managers: read, team = 'Engineering' → policies.py merge grants, rewrite SQL.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+  </defs>
+  <rect x="1" y="1" width="886" height="1421" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="155" y="566.98" width="355" height="796.02" rx="17"/>
+    <rect class="panel" x="8" y="8" width="387" height="483.98" rx="17"/>
+    <g class="gray"><path d="M291.74,168.32 C315.86,180.93 340.82,196.57 361,214.98 431.94,279.7 451.64,303.93 479,395.98 491.15,436.88 492.38,451.47 479,491.98 463.04,540.32 427.89,586.18 398.31,618.68" class="edge-bg"/><path d="M291.74,168.32 C315.86,180.93 340.82,196.57 361,214.98 431.94,279.7 451.64,303.93 479,395.98 491.15,436.88 492.38,451.47 479,491.98 463.04,540.32 427.89,586.18 398.31,618.68" class="edge"/><polygon class="arrow" points="401.28,620.78 391.62,625.86 396,615.87"/></g>
+    <g class="gray"><path d="M237.37,291.43 C261.04,318.49 291.05,357.01 309,395.98 341.69,466.94 349.28,558.41 350.54,614.59" class="edge-bg"/><path d="M237.37,291.43 C261.04,318.49 291.05,357.01 309,395.98 341.69,466.94 349.28,558.41 350.54,614.59" class="edge"/><polygon class="arrow" points="354.15,614.49 350.69,624.84 346.94,614.59"/></g>
+    <g class="gray"><path d="M173.56,472.39 C174.25,498.51 178.7,533.17 195,558.98 210.75,583.93 234.66,604.59 259.01,620.87" class="edge-bg"/><path d="M173.56,472.39 C174.25,498.51 178.7,533.17 195,558.98 210.75,583.93 234.66,604.59 259.01,620.87" class="edge"/><polygon class="arrow" points="260.92,617.81 267.65,626.4 257.03,623.89"/></g>
+    <g class="gray"><path d="M340.14,705.28 C337.4,715.63 334.38,727.05 331.47,738.04" class="edge-bg"/><path d="M340.14,705.28 C337.4,715.63 334.38,727.05 331.47,738.04" class="edge"/><polygon class="arrow" points="335.01,738.77 328.89,747.81 328.04,736.93"/></g>
+    <g class="gray"><path d="M429.81,705.32 C447.5,717.58 463.95,733.04 474,751.99 489.83,781.83 490.36,798.43 474,827.99 465.66,843.06 453.36,855.79 439.55,866.42" class="edge-bg"/><path d="M429.81,705.32 C447.5,717.58 463.95,733.04 474,751.99 489.83,781.83 490.36,798.43 474,827.99 465.66,843.06 453.36,855.79 439.55,866.42" class="edge"/><polygon class="arrow" points="441.88,869.19 431.39,872.22 437.7,863.31"/></g>
+    <g class="gray"><path d="M262.39,951.46 C245.02,963.74 228.84,979.19 219,997.99 198.6,1036.98 199.24,1057.68 219,1096.99 226.33,1111.58 237.53,1124.28 250.08,1135.07" class="edge-bg"/><path d="M262.39,951.46 C245.02,963.74 228.84,979.19 219,997.99 198.6,1036.98 199.24,1057.68 219,1096.99 226.33,1111.58 237.53,1124.28 250.08,1135.07" class="edge"/><polygon class="arrow" points="252.01,1132 257.81,1141.24 247.51,1137.63"/></g>
+    <g class="gray"><path d="M345.91,951.25 C347.51,961.37 349.29,972.61 351.05,983.72" class="edge-bg"/><path d="M345.91,951.25 C347.51,961.37 349.29,972.61 351.05,983.72" class="edge"/><polygon class="arrow" points="354.59,983.01 352.64,993.75 347.47,984.14"/></g>
+    <g class="gray"><path d="M332,1220.29 C332,1230.52 332,1241.8 332,1252.68" class="edge-bg"/><path d="M332,1220.29 C332,1230.52 332,1241.8 332,1252.68" class="edge"/><polygon class="arrow" points="335.61,1252.39 332,1262.69 328.4,1252.39"/></g>
+    <g class="violet"><path d="M553.3,1097.46 C517.54,1110.95 479.05,1125.48 444.36,1138.58" class="edge-bg"/><path d="M553.3,1097.46 C517.54,1110.95 479.05,1125.48 444.36,1138.58" class="edge dash"/><polygon class="arrow" points="445.86,1141.87 434.95,1142.13 443.31,1135.12"/></g>
+    <rect fill="var(--cluster)" x="16" y="12" width="371" height="56" rx="8"/><text x="201.5" y="34.6" class="head">Three apps, three code styles, zero access</text><text x="201.5" y="56.6" class="head">logic</text>
+    <rect fill="var(--cluster)" x="221.5" y="570.98" width="222" height="34" rx="8"/><text x="332.5" y="593.58" class="head">Enforced data platform</text>
+    <g class="blue"><rect class="node" x="63.5" y="92" width="277" height="76" rx="14"/><circle class="well" cx="94.5" cy="130" r="20"/><use xlink:href="#i-search" transform="translate(81.3,116.8) scale(.55)"/><text x="223" y="124.5" class="main">comp_table_cli</text><text x="223" y="147.5" class="sub">terminal table + search</text></g>
+    <g class="blue"><rect class="node" x="56.5" y="215" width="291" height="76" rx="14"/><circle class="well" cx="87.5" cy="253" r="20"/><use xlink:href="#i-search" transform="translate(74.3,239.8) scale(.55)"/><text x="223" y="247.5" class="main">comp_table_web</text><text x="223" y="270.5" class="sub">HTML page + live search</text></g>
+    <g class="blue"><rect class="node" x="54" y="395.98" width="242" height="76" rx="14"/><circle class="well" cx="85" cy="433.98" r="20"/><use xlink:href="#i-file" transform="translate(71.8,420.78) scale(.55)"/><text x="196" y="428.48" class="main">comp_table_export</text><text x="196" y="451.48" class="sub">CSV / JSON file</text></g>
+    <g class="blue"><rect class="node" x="241" y="628.99" width="218" height="76" rx="14"/><circle class="well" cx="272" cy="666.99" r="20"/><use xlink:href="#i-send" transform="translate(258.8,653.79) scale(.55)"/><text x="371" y="661.49" class="main">gateway.py</text><text x="371" y="684.49" class="sub">HTTP front door</text></g>
+    <g class="blue"><rect class="node" x="175" y="751.99" width="286" height="76" rx="14"/><circle class="well" cx="206" cy="789.99" r="20"/><use xlink:href="#i-code" transform="translate(192.8,776.79) scale(.55)"/><text x="339" y="784.49" class="main">identity.py</text><text x="339" y="807.49" class="sub">token -&gt; user -&gt; groups</text></g>
+    <g class="blue"><rect class="node" x="190.5" y="874.99" width="299" height="76" rx="14"/><circle class="well" cx="221.5" cy="912.99" r="20"/><use xlink:href="#i-search" transform="translate(208.3,899.79) scale(.55)"/><text x="361" y="907.49" class="main">resource.py</text><text x="361" y="930.49" class="sub">EnforcedResource.query()</text></g>
+    <g class="green"><rect class="node" x="180.5" y="1144" width="303" height="76" rx="14"/><circle class="well" cx="211.5" cy="1182" r="20"/><use xlink:href="#i-pen" transform="translate(198.3,1168.8) scale(.55)"/><text x="353" y="1176.5" class="main">policies.py</text><text x="353" y="1199.5" class="sub">merge grants, rewrite SQL</text></g>
+    <g class="blue"><rect class="node" x="232" y="997.99" width="258" height="99" rx="14"/><circle class="well" cx="263" cy="1047.49" r="20"/><use xlink:href="#i-code" transform="translate(249.8,1034.29) scale(.55)"/><text x="382" y="1030.49" class="main">audit.py</text><text x="382" y="1053.49" class="sub">allowed / narrowed /</text><text x="382" y="1076.49" class="sub">blocked</text></g>
+    <g class="green"><rect class="node" x="205.5" y="1267" width="253" height="76" rx="14"/><circle class="well" cx="236.5" cy="1305" r="20"/><use xlink:href="#i-db" transform="translate(223.3,1291.8) scale(.55)"/><text x="353" y="1299.5" class="main">SQLite</text><text x="353" y="1322.5" class="sub">employees (15 rows)</text></g>
+    <g class="blue"><rect class="node" x="530" y="997.99" width="306" height="99" rx="14"/><circle class="well" cx="561" cy="1047.49" r="20"/><use xlink:href="#i-file" transform="translate(547.8,1034.29) scale(.55)"/><text x="704" y="1030.49" class="main">policies.json</text><text x="704" y="1053.49" class="sub">HR: full · Eng Managers:</text><text x="704" y="1076.49" class="sub">read, team = 'Engineering'</text></g>
+    <g class="gray"><rect class="pill" x="475.57" y="318" width="127" height="51" rx="10"/><text x="539.07" y="338.6" class="badge">same SELECT,</text><text x="539.07" y="359.6" class="badge">bearer token</text></g>
+    <g class="gray"><rect class="pill" x="342.04" y="408.48" width="127" height="51" rx="10"/><text x="405.54" y="429.08" class="badge">same SELECT,</text><text x="405.54" y="450.08" class="badge">bearer token</text></g>
+    <g class="gray"><rect class="pill" x="199" y="503.98" width="127" height="51" rx="10"/><text x="262.5" y="524.58" class="badge">same SELECT,</text><text x="262.5" y="545.58" class="badge">bearer token</text></g>
+  </g>
+</svg>

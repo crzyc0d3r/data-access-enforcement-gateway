@@ -14,6 +14,8 @@ implement for PostgreSQL resources, and that databases offer natively as
 It uses [SQLGlot](https://github.com/tobymao/sqlglot) to parse and transform
 SQLite statements before execution.
 
+To compare what each user sees in the three apps, [run the local demonstration](#run-it).
+
 ## Why
 
 AI coding agents optimise for one thing: does the app they are building work.
@@ -67,52 +69,11 @@ because Tom's grant is read-only.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph apps["Three apps, three code styles, zero access logic"]
-        A1["comp_table_cli<br/>terminal table + search"]
-        A2["comp_table_web<br/>HTML page + live search"]
-        A3["comp_table_export<br/>CSV / JSON file"]
-    end
-    A1 & A2 & A3 -->|"same SELECT, bearer token"| GW
-
-    subgraph platform["Enforced data platform"]
-        GW["gateway.py<br/>HTTP front door"] --> ID["identity.py<br/>token -> user -> groups"]
-        GW --> RES["resource.py<br/>EnforcedResource.query()"]
-        RES --> POL["policies.py<br/>merge grants, rewrite SQL"]
-        RES --> AUD["audit.py<br/>allowed / narrowed / blocked"]
-        POL --> DB[("SQLite<br/>employees (15 rows)")]
-    end
-
-    P["policies.json<br/>HR: full · Eng Managers: read, team = 'Engineering'"] -.-> POL
-```
+![Data Access Enforcement Gateway · Architecture and data flow](docs/architecture.svg)
 
 Request flow for one query:
 
-```mermaid
-sequenceDiagram
-    participant App as any app
-    participant GW as gateway
-    participant Res as EnforcedResource
-    participant Pol as PolicySet
-    participant DB as SQLite
-    App->>GW: POST /auth/login {username, password}
-    GW-->>App: signed token (1 h)
-    App->>GW: POST /resources/compensation_db/query {sql}
-    GW->>GW: verify token -> user + groups
-    GW->>Res: query(user, sql)
-    Res->>Pol: matching(groups) -> effective grants
-    alt no policy matches
-        Res-->>GW: AccessDenied (audit: blocked)
-        GW-->>App: 403
-    else grant found
-        Pol->>Pol: rewrite table refs (row filter, column list)
-        Res->>DB: execute rewritten SQL
-        DB-->>Res: rows
-        Res-->>GW: rows (audit: allowed or narrowed)
-        GW-->>App: 200 {rows, narrowed, policies_applied}
-    end
-```
+![The data gateway verifies a login, checks grants and either denies the query or returns authorized rows.](docs/sequence.svg)
 
 ## Code map
 
